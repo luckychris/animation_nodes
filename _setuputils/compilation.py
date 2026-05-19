@@ -58,7 +58,7 @@ def getPossibleCompiledFilesWithTime(cpath):
     return [(path, tryGetLastModificationTime(path)) for path in paths]
 
 def getExtensionFromPath(path, addonDirectory, includeDirs = []):
-    from distutils.core import Extension
+    from setuptools import Extension
     moduleName = getModuleNameOfPath(path, addonDirectory)
 
     kwargs = {
@@ -105,7 +105,7 @@ def getExtensionsArgsFromInfoFile(infoFilePath):
     return data[fName](Utils)
 
 def buildExtensionInplace(extension):
-    from distutils.core import setup
+    from setuptools import setup
     oldArgs = sys.argv
     sys.argv = [oldArgs[0], "build_ext", "--inplace"]
     setup(ext_modules = [extension])
